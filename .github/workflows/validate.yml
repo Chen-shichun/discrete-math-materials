@@ -24,3 +24,5 @@ jobs:
         run: python tools/kb_integrity_test.py
       - name: 校验图形题映射
         run: python tools/verify_figures.py
+      - name: 校验元数据索引
+        run: python tools/verify_metadata_index.py

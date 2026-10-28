@@ -178,6 +178,12 @@ def classify(rel):
     return "其他", "other"
 
 rows = []
+excluded_files = {
+    "知识库元数据索引.xlsx",
+    "student_progress.json",
+    "tools/test_report.txt",
+    "tools/fig_audit.txt",
+}
 for dirpath, dirnames, filenames in os.walk(base):
     dirnames[:] = [d for d in dirnames if d not in (".tmp", ".dumate", ".git", "__pycache__")]
     for fn in filenames:
@@ -185,7 +191,7 @@ for dirpath, dirnames, filenames in os.walk(base):
         rel = os.path.relpath(full, base).replace("\\", "/")
         if rel.startswith("."):
             continue
-        if rel == "知识库元数据索引.xlsx":  # 排除索引文件自身
+        if rel in excluded_files:
             continue
         cat, ext = classify(rel)
         # 章节

@@ -38,6 +38,7 @@
 - `python tools/kb_integrity_test.py`：校验题库、知识点、易错点、依赖和映射完整性。
 - `python tools/verify_figures.py`：校验 53 道图形题、说明文件与图片是否一致。
 - `python tools/check_duplicates.py`：扫描仓库内容中的重复文件。
+- `python tools/verify_metadata_index.py`：检查 Excel 资产索引是否与公开文件一致。
 
 ## 隐私说明
 
