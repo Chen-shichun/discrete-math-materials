@@ -11,7 +11,7 @@
   python analyze_progress.py --user <user_id> [--days 7] [--file <path>] [--json]
   --file 缺省读 student_progress.json；也可指向其他兼容格式的进度文件。
 """
-import json, os, argparse, datetime, re
+import json, os, argparse, datetime, re, sys
 from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,9 +41,24 @@ def _parse_time(s):
             continue
     return None
 
+def load_progress(fpath):
+    if not os.path.isfile(fpath):
+        raise ValueError(f"进度文件不存在: {fpath}")
+    try:
+        with open(fpath, encoding="utf-8-sig") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise ValueError(f"无法读取进度文件 {fpath}: {e}") from e
+    if not isinstance(data, dict):
+        raise ValueError(f"进度文件格式无效（顶层应为对象）: {fpath}")
+    if not isinstance(data.get("users", {}), dict):
+        raise ValueError(f"进度文件格式无效（users 应为对象）: {fpath}")
+    return data
+
+
 def analyze(user_id, days=7, path=None):
     fpath = path or PATH
-    data = json.load(open(fpath, encoding="utf-8-sig"))
+    data = load_progress(fpath)
     u = data.get("users", {}).get(user_id)
     if not u or not u.get("history"):
         return {"user": user_id, "name": (u or {}).get("name", user_id),
@@ -171,7 +186,11 @@ def main():
     ap.add_argument("--file", default=None, help="进度文件路径，缺省读 student_progress.json")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    r = analyze(args.user, args.days, args.file)
+    try:
+        r = analyze(args.user, args.days, args.file)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
     if args.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
     else:
