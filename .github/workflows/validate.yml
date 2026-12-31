@@ -26,3 +26,5 @@ jobs:
         run: python tools/verify_figures.py
       - name: 校验元数据索引
         run: python tools/verify_metadata_index.py
+      - name: 校验进度脚本
+        run: python -m unittest discover -s tools -p "test_*.py" -v

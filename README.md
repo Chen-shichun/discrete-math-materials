@@ -27,6 +27,7 @@
 ## 设计特点
 
 - 题目、知识点、易错点和前置依赖均通过稳定 ID 关联。
+- 进度记录会校验知识点 / 题目 ID 是否存在于知识库，拒绝编造的 ID；写入采用临时文件原子替换，避免损坏已有进度。
 - 默认只使用仓库内资料，避免把外部内容混入课程知识库。
 - 无法匹配原题时明确标记“未匹配”，不会编造题目 ID。
 - 支持图形题配图、错误聚类、薄弱点分析和考前冲刺规划。
@@ -39,6 +40,7 @@
 - `python tools/verify_figures.py`：校验 53 道图形题、说明文件与图片是否一致。
 - `python tools/check_duplicates.py`：扫描仓库内容中的重复文件。
 - `python tools/verify_metadata_index.py`：检查 Excel 资产索引是否与公开文件一致。
+- `python -m unittest discover -s tools -p "test_*.py"`：进度记录与画像脚本的行为测试。
 
 ## 隐私说明
 
